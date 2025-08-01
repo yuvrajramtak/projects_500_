@@ -1,0 +1,29 @@
+.gym-types {
+    width: 160px;
+    height: 278px;
+}
+
+.Areas {
+    border: 3px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    background-color: transparent;
+    margin-bottom: 15px;
+}
+
+.Areas h1 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.location-link {
+    text-decoration: none;
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.icon-chevron_down::after {
+    content: "▼";
+    font-size: 0.7rem;
+    margin-left: 5px;
+}

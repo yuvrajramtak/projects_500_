@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>picture perfect_ images Gallery</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        
+        body {
+            background: #ecf4fb;
+        }
+
+        .img-gallery {
+            width: 80%;
+            margin: 100px auto 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-gap: 30px;
+
+        }
+
+        .img-gallery img {
+            width: 100%;
+            cursor: pointer;
+            transition: 1s ease;
+
+        }
+
+        .img-gallery img:hover {
+            transform: scale(0.8);
+            box-shadow: 0 32px 75px rgba(68, 77, 136, 0.2);
+
+        }
+
+        .imageWrapper {
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+
+        }
+
+        .imageWrapper img {
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .imageWrapper span {
+            position: absolute;
+            top: 5%;
+            right: 5%;
+            font-size: 30px;
+            font-family: sans-serif;
+            color: #fff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="imageWrapper" id="wrapper">
+        <img src="https://r2.starryai.com/results/1030677946/02bde177-4536-43fd-b429-73c65d44bf6f.webp"
+            alt="Full size preview" id="fullImg">
+        <span></span>
+    </div>
+    <div class="img-gallery">
+        <img src="https://www.carpro.com/hs-fs/hubfs/2023-Chevrolet-Corvette-Z06-credit-chevrolet.jpeg?width=1020&name=2023-Chevrolet-Corvette-Z06-credit-chevrolet.jpeg"alt="2023 Chevrolet Corvette Z06">
+        <img src="https://assets.gqindia.com/photos/6644923749adf93c3c8106a7/16:9/w_1600,c_limit/most-expensive-cars-on-the-planet_001.jpg"alt="Most expensive cars on the planet">
+        <img src="https://specials-images.forbesimg.com/imageserve/5d35eacaf1176b0008974b54/2020-Chevrolet-Corvette-Stingray/960x0.jpg?cropX1=790&cropX2=5350&cropY1=784&cropY2=3349"alt="2020 Chevrolet Corvette Stingray">
+        <img src="https://www.topgear.com/sites/default/files/news-listicle/image/2023/09/LEAD.jpg?w=827&h=465"alt="Top Gear car image">
+        <img src="https://www.vertumotors.com/custom/129098.png" alt="Vertu Motors car">
+        <img src="https://images.pexels.com/photos/3729464/pexels-photo-3729464.jpeg" alt="Red sports car on road">
+        <img src="https://images.pexels.com/photos/3972755/pexels-photo-3972755.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"alt="Yellow sports car front view">
+        <img src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg" alt="Classic car in city">
+        <img src="https://images.pexels.com/photos/544542/pexels-photo-544542.jpeg" alt="White sports car parked">
+    </div>
+    <script>
+
+        let images = document.querySelectorAll(".img-gallery img");
+        let wrapper = document.getElementById("wrapper");
+        let imgwrapper = document.getElementById("fullImg");
+        let closes = document.querySelector(".imageWrapper span");
+
+        images.forEach((img) => {
+            img.addEventListener('click', () => {
+                openmodal(img.src);
+            });
+        });
+
+        closes.innerHTML = "&times;";
+        closes.addEventListener('click', () => {
+            wrapper.style.display = "none";
+        });
+
+        function openmodal(pic) {
+            wrapper.style.display = "flex";
+            imgwrapper.src = pic;
+        }
+    </script>
+</body>
+
+</html>
